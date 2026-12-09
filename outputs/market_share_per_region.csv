@@ -1,0 +1,104 @@
+customer,region,net_sales_mln,pct_shares_region
+Amazon ,APAC,75.65,13.058413
+Atliq Exclusive,APAC,59.28,10.232687
+Atliq e Store,APAC,47.2,8.147483
+Leader,APAC,33.77,5.829248
+Sage,APAC,30.95,5.34247
+Neptune,APAC,28.03,4.838431
+Electricalsocity,APAC,20.45,3.530001
+Flipkart,APAC,18.74,3.234827
+Novus,APAC,18.68,3.22447
+Synthetic,APAC,17.9,3.089829
+Propel,APAC,17.61,3.039771
+Expression,APAC,16.46,2.841262
+Vijay Sales,APAC,15.55,2.684181
+Girias,APAC,15.08,2.603052
+Ezone,APAC,14.77,2.549541
+Viveks,APAC,14.49,2.501208
+Lotus,APAC,14.43,2.490851
+Ebay,APAC,14.39,2.483947
+Electricalslytical,APAC,14.3,2.468411
+Croma,APAC,14.16,2.444245
+Reliance Digital,APAC,14.09,2.432162
+Zone,APAC,8.6,1.484499
+Acclaimed Stores,APAC,7.67,1.323966
+Taobao,APAC,6.24,1.077125
+Digimarket,APAC,5.29,0.91314
+Sound,APAC,4.95,0.85445
+Forward Stores,APAC,4.87,0.840641
+Insight,APAC,4.43,0.76469
+Surface Stores,APAC,3.63,0.626597
+Path,APAC,2.75,0.474694
+Epic Stores,APAC,2.74,0.472968
+Logic Stores,APAC,2.7,0.466064
+Control,APAC,2.28,0.393565
+Nomad Stores,APAC,2.01,0.346959
+All-Out,APAC,1.37,0.236484
+Electricalsbea Stores,APAC,1.3,0.224401
+Flawless Stores,APAC,1.27,0.219223
+Info Stores,APAC,1.24,0.214044
+Atliq e Store,EU,26.17,9.941498
+Amazon ,EU,26.12,9.922504
+Atliq Exclusive,EU,14.8,5.622246
+UniEuro,EU,13.05,4.957453
+Expert,EU,11.24,4.269868
+Chip 7,EU,10.14,3.851998
+Elkjøp,EU,9.31,3.536697
+Radio Popular,EU,9.28,3.5253
+Media Markt,EU,8.86,3.36575
+Sorefoz,EU,7.81,2.966874
+Coolblue,EU,7.3,2.773135
+Boulanger,EU,7.1,2.697158
+Elite,EU,7.03,2.670567
+Mbit,EU,6.74,2.560401
+Euronics,EU,6.69,2.541407
+Electricalsquipo Stores,EU,5.89,2.237502
+Atlas Stores,EU,5.85,2.222307
+Electricalslytical,EU,5.65,2.14633
+Logic Stores,EU,5.42,2.058958
+Chiptec,EU,5,1.899407
+Epic Stores,EU,4.77,1.812035
+Fnac-Darty,EU,4.69,1.781644
+Electricalslance Stores,EU,4.09,1.553715
+Argos (Sainsbury's),EU,3.88,1.47394
+Power,EU,3.45,1.310591
+Currys (Dixons Carphone),EU,3.33,1.265005
+Electricalsara Stores,EU,3.31,1.257408
+Sound,EU,3.03,1.151041
+Integration Stores,EU,2.68,1.018082
+Flipkart,EU,2.68,1.018082
+Synthetic,EU,2.67,1.014284
+Relief,EU,2.22,0.843337
+Billa,EU,2.18,0.828142
+Notebillig,EU,2.11,0.80155
+Reliance Digital,EU,2.07,0.786355
+Unity Stores,EU,2.07,0.786355
+Forward Stores,EU,2.04,0.774958
+Otto,EU,2.01,0.763562
+Info Stores,EU,1.99,0.755964
+Saturn,EU,1.98,0.752165
+Premium Stores,EU,1.97,0.748367
+Flawless Stores,EU,1.96,0.744568
+Digimarket,EU,1.96,0.744568
+Nova,EU,0.65,0.246923
+Amazon ,LATAM,2.03,47.540984
+Atliq e Store,LATAM,1.55,36.299766
+Electricalsbea Stores,LATAM,0.69,16.159251
+Amazon ,NA,40.76,17.612237
+Atliq Exclusive,NA,16.32,7.051808
+walmart,NA,16.3,7.043166
+Staples,NA,16.16,6.982673
+Atliq e Store,NA,15.89,6.866007
+Costco,NA,15.82,6.83576
+Flipkart,NA,13.63,5.88947
+Circuit City,NA,11.4,4.925896
+Path,NA,11.17,4.826513
+Acclaimed Stores,NA,11.01,4.757378
+Ebay,NA,10.83,4.679601
+BestBuy,NA,10.83,4.679601
+Control,NA,10.53,4.549972
+Radio Shack,NA,10.22,4.416022
+Sage,NA,5.47,2.363566
+Relief,NA,5.1,2.20369
+Nomad Stores,NA,5.01,2.164801
+Premium Stores,NA,4.98,2.151839
