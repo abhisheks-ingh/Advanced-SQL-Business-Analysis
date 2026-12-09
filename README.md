@@ -40,7 +40,7 @@ gdb0041-sales-analytics/
 ├── outputs/
 │   ├── market_share.csv               # FY 2021 global net sales % share export
 │   ├── market_share_per_region.csv    # FY 2021 regional net sales % share export
-│   └── screenshots/                   # MySQL Workbench schema & result screenshots
+│   └── screenshots/                   # Result screenshots
 └── docs/
     └── architecture_notes.md          # Design decisions & SQL edge-case notes
 ```
