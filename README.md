@@ -167,7 +167,7 @@ Screenshots are stored in `outputs/Screenshot/`.
 | Top customers by net sales | [View result](outputs/Screenshot/get_top_n_customers_by_net_sales.png) |
 | Top markets by net sales | [View result](outputs/Screenshot/get_top_n_markets_by_net_sales.png) |
 | Top product names by net sales | [View result](outputs/Screenshot/get_top_n_product_names_by_net_sales.png) |
-| Top products per division by quantity sold | [View result](outputs/Screenshot/get_top_n_products_per_division_by_wty_sold.png) |
+| Top products per division by quantity sold | [View result](outputs/Screenshot/get_top_n_products_per_division_by_qty_sold.png) |
 
 ## Repository Structure
 
@@ -187,7 +187,7 @@ Advanced-SQL-Business-Analysis/
 │       ├── get_top_n_customers_by_net_sales.png
 │       ├── get_top_n_markets_by_net_sales.png
 │       ├── get_top_n_product_names_by_net_sales.png
-│       ├── get_top_n_products_per_division_by_wty_sold.png
+│       ├── get_top_n_products_per_division_by_qty_sold.png
 │       ├── net_sales_pct_(global).png
 │       └── net_sales_pct_per_region.png
 └── sql/
