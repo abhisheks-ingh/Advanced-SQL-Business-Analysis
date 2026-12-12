@@ -105,7 +105,7 @@ The figures below reflect the refreshed CSV exports in `outputs/`. Net sales amo
 
 - **74 customers**
 - **Total net sales represented in the export:** approximately **823.90M**
-- **Top customer shares:**
+- **Top 3 customers by net sales:**
 
 | Customer | Net Sales (M) | Global Share |
 |---|---:|---:|
@@ -122,7 +122,7 @@ The figures below reflect the refreshed CSV exports in `outputs/`. Net sales amo
 | LATAM | 3 | 3.16 | Amazon | 48.73% |
 | NA | 18 | 177.94 | Amazon | 17.03% |
 
-*Regional totals are summed from the two-decimal customer-level values in the CSV export, so totals are approximate.
+*Regional totals are summed from the two-decimal customer-level values in the CSV exports, so totals are approximate.
 
 **Other leading customers by region:**
 - **APAC:** Atliq Exclusive (11.67%), Atliq e Store (8.36%).
@@ -130,7 +130,7 @@ The figures below reflect the refreshed CSV exports in `outputs/`. Net sales amo
 - **LATAM:** Atliq e Store (34.49%), Electricalsbea Stores (16.77%).
 - **NA:** Atliq Exclusive (8.40%), walmart (7.10%).
 
-The updated exports show four regions: **APAC, EU, LATAM, and NA**.
+The refreshed exports contain **4 regions: APAC, EU, LATAM, NA**.
 
 ---
 
