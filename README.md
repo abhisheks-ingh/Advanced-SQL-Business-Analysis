@@ -161,7 +161,7 @@ The screenshots below are stored in `outputs/Screenshot/`.
 
 **Global customer net-sales share**
 
-![Global net-sales share](outputs/Screenshot/net_sales_pct_(global).png)
+![Global net-sales share](<outputs/Screenshot/net_sales_pct_(global).png>)
 
 **Regional customer net-sales share**
 
@@ -236,7 +236,7 @@ A source-level review of the repository identified two SQL items that should be 
 1. **Pre-invoice discount calculation:** `sql/03_views.sql` still uses `ROUND((1 - pre_invoice_discount_pct), 0)` before multiplying by gross sales. This rounds the multiplier to a whole number and does not preserve the discount fraction.
 2. **Division ranking query:** `sql/04_stored_procedures.sql` selects `p.division` and `p.product` but groups only by `p.product` in `get_top_n_products_per_division_by_wty_sold`. Group by both `p.division` and `p.product` to make the query compatible with `ONLY_FULL_GROUP_BY`.
 
-The architecture note in `docs/architecture_notes.md` also describes the pre-invoice rounding issue and should be reconciled with the final SQL after that correction is made. The README documents these findings; it does not claim that the SQL itself has been changed or executed in this review.
+The architecture note in `docs/architecture_notes.md` also describes the pre-invoice rounding issue and should be reconciled with the final SQL after that correction is made. Its statement that the regional CSV contains 18 rows with a NULL region does not match the CSV currently committed: the file contains 103 records across APAC, EU, LATAM, and NA, with no blank region values. The README documents these findings; it does not claim that the SQL itself has been changed or executed in this review.
 
 ## Tools & Techniques
 
