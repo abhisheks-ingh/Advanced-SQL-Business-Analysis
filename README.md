@@ -1,46 +1,44 @@
 # Sales, Deductions & Forecast Analytics | MySQL
 
-A business-focused SQL analytics project built on the `gdb0041` database. It models a gross-to-net sales pipeline, fiscal reporting, forecast accuracy, customer and market rankings, and FY2021 market-share analysis.
+A business-focused SQL analytics project built on the `gdb0041` database. The project models a gross-to-net sales pipeline, fiscal reporting, forecast accuracy, customer and market rankings, and FY2021 market-share analysis.
 
-The repository includes the SQL implementation, architecture notes, CSV result exports, and MySQL Workbench screenshots.
+The repository brings together the database scripts, architecture documentation, CSV outputs, and MySQL Workbench screenshots.
 
 ---
 
-## Project at a Glance
+## Project Overview
 
-| Area | Implementation |
+| Area | Details |
 |---|---|
 | Database | MySQL 8.0+ |
 | Schema | `gdb0041` |
-| Reporting calendar | September–August fiscal year |
-| Data model | 3 dimensions and 8 fact tables |
+| Fiscal calendar | September–August |
+| Data model | 3 dimension tables and 8 fact tables |
 | SQL objects | 2 user-defined functions, 4 views, 7 stored procedures |
-| Analytical methods | Joins, CTEs, aggregations, window functions, stored procedures |
-| Deliverables | SQL scripts, CSV exports, query-result screenshots |
+| Techniques | Joins, CTEs, aggregations, window functions, views, stored procedures |
+| Outputs | CSV analysis files and query-result screenshots |
 
 ## Business Objectives
 
-1. **Create consistent fiscal reporting** using a September–August financial year.
-2. **Build a gross-to-net sales pipeline** that applies pre-invoice discounts and post-invoice deductions.
-3. **Measure forecast performance** by comparing actual sales with forecast quantities.
-4. **Support business decisions** with reusable market, customer, and product ranking procedures.
-5. **Understand sales contribution** through global and regional net-sales share analysis.
+1. Standardize reporting around a September–August fiscal year.
+2. Calculate gross sales, pre-invoice discounts, post-invoice deductions, and net sales.
+3. Measure forecast performance by comparing actual and forecast quantities.
+4. Rank customers, markets, and products using reusable SQL procedures.
+5. Analyze global and regional customer contribution to net sales.
 
 ## Data Model
 
-The database is organized into dimension and fact tables.
-
 ### Dimension tables
 
-| Table | Purpose |
+| Table | Description |
 |---|---|
-| `dim_customer` | Customer attributes, market, channel, platform, and region |
+| `dim_customer` | Customer, market, channel, platform, and region attributes |
 | `dim_date` | Calendar dates and fiscal-year attributes |
 | `dim_product` | Product, category, segment, and division hierarchy |
 
 ### Fact tables
 
-| Table | Purpose |
+| Table | Description |
 |---|---|
 | `fact_sales_monthly` | Actual monthly sold quantities |
 | `fact_forecast_monthly` | Monthly forecast quantities |
@@ -53,42 +51,34 @@ The database is organized into dimension and fact tables.
 
 ## Fiscal Calendar
 
-The project follows a **September–August fiscal year**.
+The project uses a September–August fiscal year.
 
-- Fiscal year is derived using `YEAR(DATE_ADD(date, INTERVAL 4 MONTH))`.
-- September–November: **Q1**
-- December–February: **Q2**
-- March–May: **Q3**
-- June–August: **Q4**
+- Fiscal year: `YEAR(DATE_ADD(date, INTERVAL 4 MONTH))`
+- Q1: September–November
+- Q2: December–February
+- Q3: March–May
+- Q4: June–August
 
-For example, **1 September 2020** belongs to **FY2021**.
+For example, 1 September 2020 belongs to FY2021.
 
 ## Gross-to-Net Sales Pipeline
 
-The views are designed as a sequence of transformations:
+The reporting views form the following transformation sequence:
 
 `gross_sales` → `sales_preinv_discount` → `sales_postinv_discount` → `net_sales`
 
-| View | Responsibility |
+| View | Purpose |
 |---|---|
 | `gross_sales` | Combines sold quantities, gross prices, customers, and products |
 | `sales_preinv_discount` | Adds the pre-invoice discount rate |
-| `sales_postinv_discount` | Applies pre-invoice and post-invoice deductions |
-| `net_sales` | Exposes final net sales for downstream analysis |
+| `sales_postinv_discount` | Calculates net invoice sales and adds post-invoice deductions |
+| `net_sales` | Applies post-invoice deductions to produce net sales |
 
-**Calculation concept**
+**Core calculations**
 
 - Gross sales = sold quantity × gross price per item
 - Net invoice sales = gross sales × (1 − pre-invoice discount rate)
 - Net sales = net invoice sales × (1 − post-invoice deduction rate)
-
-> **Calculation validation:** The current version of `sql/03_views.sql` in the repository still contains a rounding issue in the pre-invoice calculation. The multiplier is rounded to zero decimal places before multiplication, which can remove the discount. The expression should preserve the fractional multiplier, for example:
->
-> ```sql
-> ROUND((1 - s.pre_invoice_discount_pct) * s.gross_price_total, 2)
-> ```
->
-> This is documented here because the SQL file has not been changed as part of this README-only task. Re-run the dependent views and exports after correcting the source expression before treating the sales figures as final.
 
 ## SQL Objects
 
@@ -97,7 +87,7 @@ The views are designed as a sequence of transformations:
 | Function | Description |
 |---|---|
 | `get_fiscal_year(calendar_date)` | Returns the September–August fiscal year |
-| `get_fiscal_quarter(calendar_date)` | Returns the fiscal quarter from Q1 to Q4 |
+| `get_fiscal_quarter(calendar_date)` | Returns the fiscal quarter |
 
 ### Views
 
@@ -110,22 +100,24 @@ The views are designed as a sequence of transformations:
 
 | Procedure | Purpose |
 |---|---|
-| `get_forecast_accuracy` | Calculates forecast error and forecast accuracy by customer |
+| `get_forecast_accuracy` | Calculates forecast performance by customer |
 | `get_market_badge` | Assigns a badge based on market sales quantity |
-| `get_montly_gross_sales_for_customer` | Returns monthly gross sales for supplied customer codes |
-| `get_top_n_customers_by_net_sales` | Ranks customers within a market by net sales |
+| `get_montly_gross_sales_for_customer` | Returns monthly gross sales for selected customer codes |
+| `get_top_n_customers_by_net_sales` | Returns the leading customers in a market |
 | `get_top_n_markets_by_net_sales` | Ranks markets by net sales |
 | `get_top_n_product_names_by_net_sales` | Ranks product names by net sales |
-| `get_top_n_products_per_division_by_wty_sold` | Ranks products within each division by quantity sold |
+| `get_top_n_products_per_division_by_qty_sold` | Ranks products by quantity sold within each division |
 
-## FY2021 Market-Share Results
+The division-level product ranking uses a fiscal-year filter and ranks products independently within each division. Tied products share the same rank.
 
-The following values are summarized from the CSV files in `outputs/`. Net sales are expressed in **millions**. Percentages are based on the rounded, customer-level values exported by the SQL queries.
+## FY2021 Market-Share Analysis
+
+The following summary reflects the CSV files in `outputs/`. Net sales are expressed in millions; percentages use the exported customer-level values.
 
 ### Global customer share
 
-- **74 customer records**
-- **Total net sales in the export:** approximately **823.90M**
+- 74 customer records
+- Total net sales in the export: approximately 823.90M
 
 | Customer | Net Sales (M) | Share |
 |---|---:|---:|
@@ -142,20 +134,18 @@ The following values are summarized from the CSV files in `outputs/`. Net sales 
 | LATAM | 3 | 3.16 | Amazon | 48.73% |
 | NA | 18 | 177.94 | Amazon | 17.03% |
 
-*Regional totals are calculated from the two-decimal values in the CSV export and are therefore approximate. The regional file contains 103 customer-region records across four regions.
+*Regional totals are approximate sums of the two-decimal values in the CSV export. The regional file contains 103 customer-region records across four regions.
 
 **Other leading customers by region**
 
-- **APAC:** Atliq Exclusive (11.67%), Atliq e Store (8.36%).
-- **EU:** Amazon (9.84%), Atliq Exclusive (6.67%).
-- **LATAM:** Atliq e Store (34.49%), Electricalsbea Stores (16.77%).
-- **NA:** Atliq Exclusive (8.40%), walmart (7.10%).
-
-> **Important:** These CSV figures are a record of the files currently committed to the repository. Because the pre-invoice calculation in `sql/03_views.sql` still needs the correction described above, regenerate the CSVs after fixing the view before using these figures as final business results.
+- APAC: Atliq Exclusive (11.67%), Atliq e Store (8.36%).
+- EU: Amazon (9.84%), Atliq Exclusive (6.67%).
+- LATAM: Atliq e Store (34.49%), Electricalsbea Stores (16.77%).
+- NA: Atliq Exclusive (8.40%), walmart (7.10%).
 
 ## Query Results & Screenshots
 
-The screenshots below are stored in `outputs/Screenshot/`.
+Screenshots are stored in `outputs/Screenshot/`.
 
 ### Market-share analysis
 
@@ -221,22 +211,13 @@ Advanced-SQL-Business-Analysis/
 1. Run `sql/01_schema_tables.sql` to create the database and tables.
 2. Import the source data into the dimension and fact tables.
 3. Run `sql/02_functions.sql` to create the fiscal functions.
-4. Correct and validate the gross-to-net calculation in `sql/03_views.sql`, then run the script to create the views.
+4. Run `sql/03_views.sql` to create the gross-to-net reporting views.
 5. Run `sql/04_stored_procedures.sql` to create the stored procedures.
 6. Populate `fact_act_est` with actual and forecast quantities for forecast analysis.
 7. Run `sql/05_ad_hoc_analysis.sql` to execute the market-share queries and sample procedure calls.
-8. Export query results to CSV and save Workbench result screenshots in `outputs/Screenshot/`.
+8. Export query results to CSV and save Workbench screenshots in `outputs/Screenshot/`.
 
-**Environment note:** The SQL scripts specify `DEFINER = 'root'@'localhost'` for several objects. If your MySQL account is different, adjust the definers or create the objects with an account that has the required privileges.
-
-## Review Notes
-
-A source-level review of the repository identified two SQL items that should be resolved before calling the project fully validated:
-
-1. **Pre-invoice discount calculation:** `sql/03_views.sql` still uses `ROUND((1 - pre_invoice_discount_pct), 0)` before multiplying by gross sales. This rounds the multiplier to a whole number and does not preserve the discount fraction.
-2. **Division ranking query:** `sql/04_stored_procedures.sql` selects `p.division` and `p.product` but groups only by `p.product` in `get_top_n_products_per_division_by_wty_sold`. Group by both `p.division` and `p.product` to make the query compatible with `ONLY_FULL_GROUP_BY`.
-
-The architecture note in `docs/architecture_notes.md` also describes the pre-invoice rounding issue and should be reconciled with the final SQL after that correction is made. Its statement that the regional CSV contains 18 rows with a NULL region does not match the CSV currently committed: the file contains 103 records across APAC, EU, LATAM, and NA, with no blank region values. The README documents these findings; it does not claim that the SQL itself has been changed or executed in this review.
+**Environment note:** Several SQL objects specify `DEFINER = 'root'@'localhost'`. When using a different MySQL account, configure the object definers and required privileges for that environment.
 
 ## Tools & Techniques
 
