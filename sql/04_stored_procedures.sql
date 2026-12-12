@@ -131,6 +131,7 @@ BEGIN
 END$$
 
 DROP PROCEDURE IF EXISTS `get_top_n_products_per_division_by_wty_sold`$$
+DROP PROCEDURE IF EXISTS `get_top_n_products_per_division_by_qty_sold`$$
 CREATE DEFINER=`root`@`localhost` PROCEDURE `get_top_n_products_per_division_by_qty_sold`(
     IN in_fiscal_year INT,
     IN in_top_n INT
@@ -140,21 +141,34 @@ BEGIN
         SELECT
             p.division,
             p.product,
-            SUM(sold_quantity) AS total_qty
-        FROM fact_sales_monthly s 
-        JOIN dim_product p ON p.product_code = s.product_code
-        WHERE fiscal_year = in_fiscal_year
-        GROUP BY p.product
+            SUM(s.sold_quantity) AS total_qty
+        FROM fact_sales_monthly s
+        JOIN dim_product p
+            ON p.product_code = s.product_code
+        WHERE s.fiscal_year = in_fiscal_year
+        GROUP BY
+            p.division,
+            p.product
     ),
     cte2 AS (
-        SELECT 
-            *,
-            DENSE_RANK() OVER (PARTITION BY division ORDER BY total_qty DESC) AS drnk
+        SELECT
+            division,
+            product,
+            total_qty,
+            DENSE_RANK() OVER (
+                PARTITION BY division
+                ORDER BY total_qty DESC
+            ) AS drnk
         FROM cte1
     )
-    SELECT * 
-    FROM cte2 
-    WHERE drnk <= in_top_n;
+    SELECT
+        division,
+        product,
+        total_qty,
+        drnk
+    FROM cte2
+    WHERE drnk <= in_top_n
+    ORDER BY division, drnk, product;
 END$$
 
 DELIMITER ;
