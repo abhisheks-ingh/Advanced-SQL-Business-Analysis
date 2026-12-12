@@ -164,8 +164,7 @@ BEGIN
         total_qty,
         drnk
     FROM cte2
-    WHERE drnk <= in_top_n
-    ORDER BY division, drnk, product;
+    WHERE drnk <= in_top_n;
 END$$
 
 DELIMITER ;
