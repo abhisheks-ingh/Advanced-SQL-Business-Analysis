@@ -51,4 +51,4 @@ CALL gdb0041.get_montly_gross_sales_for_customer('90002007');
 CALL gdb0041.get_top_n_customers_by_net_sales('INDIA', 2021, 3);
 CALL gdb0041.get_top_n_markets_by_net_sales(2021, 3);
 CALL gdb0041.get_top_n_product_names_by_net_sales(2021, 3);
-CALL gdb0041.get_top_n_products_per_division_by_wty_sold(2021, 3);
+CALL gdb0041.get_top_n_products_per_division_by_qty_sold(2021, 3);
