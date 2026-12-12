@@ -71,7 +71,7 @@ VIEW `sales_postinv_discount` AS
         `s`.`gross_price_total` AS `gross_price_total`,
         `s`.`pre_invoice_discount_pct` AS `pre_invoice_discount_pct`,
         (`pos`.`discounts_pct` + `pos`.`other_deductions_pct`) AS `post_invoice_discount_pct`,
-        (ROUND((1 - `s`.`pre_invoice_discount_pct`), 0) * `s`.`gross_price_total`) AS `net_invoice_sales`
+       ROUND((1 - `s`.`pre_invoice_discount_pct`) * `s`.`gross_price_total`, 2) AS `net_invoice_sales`
     FROM
         (`sales_preinv_discount` `s`
         JOIN `fact_post_invoice_deductions` `pos` ON (((`pos`.`date` = `s`.`date`)
