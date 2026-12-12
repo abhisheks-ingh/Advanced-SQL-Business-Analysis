@@ -130,7 +130,6 @@ BEGIN
     LIMIT in_top_n;
 END$$
 
-DROP PROCEDURE IF EXISTS `get_top_n_products_per_division_by_wty_sold`$$
 DROP PROCEDURE IF EXISTS `get_top_n_products_per_division_by_qty_sold`$$
 CREATE DEFINER=`root`@`localhost` PROCEDURE `get_top_n_products_per_division_by_qty_sold`(
     IN in_fiscal_year INT,
