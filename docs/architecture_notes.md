@@ -1,18 +1,43 @@
-# Architecture & Modeling Notes (`gdb0041`)
+# Architecture & Data Modeling Notes
 
-## 1. Three-Tier Fiscal Year Optimization
-To support September–August fiscal reporting across different query patterns:
-1. **`dim_date` Table**: Joins on `calendar_date = date` when calendar attributes are needed.
-2. **User-Defined Functions (`get_fiscal_year`, `get_fiscal_quarter`)**: Reusable encapsulation for ad-hoc filters.
-3. **Generated Columns (`fiscal_year`)**: Added directly to `fact_sales_monthly`, `fact_act_est`, and `dim_date` using `YEAR((date + INTERVAL 4 MONTH))` so queries avoid row-by-row UDF invocation overhead.
+## Database Overview
 
-## 2. Consolidated Actuals & Estimates (`fact_act_est`)
-`fact_act_est` merges `fact_sales_monthly` (`sold_quantity`) and `fact_forecast_monthly` (`forecast_quantity`) at the `(date, product_code, customer_code)` grain. This simplifies forecast accuracy calculations (`net_err`, `abs_err`, `forecast_accuracy`) inside `get_forecast_accuracy`.
+The project uses the `gdb0041` schema and separates descriptive attributes from transactional measures.
 
-## 3. Technical Notes & Potential Improvements
-- **Pre-Invoice Discount Rounding in `sales_postinv_discount`**:
-  - The current view uses `ROUND((1 - s.pre_invoice_discount_pct), 0) * s.gross_price_total`. Rounding `(1 - pre_invoice_discount_pct)` to `0` decimal places rounds fractional multipliers (e.g., `0.85`) to `1`. Removing `ROUND(..., 0)` or rounding to `4` decimal places will preserve exact discount percentages if higher precision is desired.
-- **Division Grouping in `get_top_n_products_per_division_by_wty_sold`**:
-  - `cte1` selects `p.division, p.product` while grouping by `p.product`. Grouping by `p.division, p.product` ensures full compliance with `ONLY_FULL_GROUP_BY` SQL mode.
-- **Null Regions in Regional Share Analysis**:
-  - `market_share_per_region.csv` includes 18 customer rows where `dim_customer.region` is `NULL`, which `PARTITION BY region` groups into its own partition.
+- **Dimension layer:** `dim_customer`, `dim_date`, and `dim_product`.
+- **Fact layer:** monthly sales, forecasts, actual-versus-estimate data, gross prices, manufacturing costs, and invoice deduction and freight measures.
+
+## Fiscal Calendar
+
+The reporting year runs from September through August. The fiscal year is derived by adding four months to the calendar date before extracting the year:
+
+`YEAR(DATE_ADD(date, INTERVAL 4 MONTH))`
+
+The fiscal quarters are September–November (Q1), December–February (Q2), March–May (Q3), and June–August (Q4).
+
+## Actuals and Forecasts
+
+`fact_act_est` brings actual sold quantities and forecast quantities together at the `(date, product_code, customer_code)` grain. This structure supports customer-level forecast analysis through the `get_forecast_accuracy` procedure.
+
+## Gross-to-Net Reporting
+
+The sales reporting views form a staged calculation:
+
+1. `gross_sales` combines actual quantities with fiscal-year gross prices.
+2. `sales_preinv_discount` associates pre-invoice discount rates with sales.
+3. `sales_postinv_discount` calculates net invoice sales and incorporates post-invoice deductions.
+4. `net_sales` applies post-invoice deductions to expose net sales for analysis.
+
+The pre-invoice calculation applies the fractional discount multiplier to gross sales and rounds the resulting monetary value to two decimal places.
+
+## Product Ranking by Division
+
+The `get_top_n_products_per_division_by_qty_sold` procedure aggregates sold quantity at the division-and-product level. A `DENSE_RANK()` window function partitions the results by division and orders products by total quantity sold in descending order. This produces an independent ranking for each division and preserves ties.
+
+## SQL Design Techniques
+
+- Generated fiscal-year columns support consistent fiscal filtering.
+- User-defined functions centralize fiscal-year and fiscal-quarter logic.
+- Views organize the gross-to-net calculation into reusable stages.
+- Common table expressions make analytical transformations easier to follow.
+- Window functions support ranking and share calculations.
