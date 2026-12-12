@@ -1,75 +1,75 @@
 customer,net_sales_mln,pct
-Amazon ,144.56,13.406661
-Atliq e Store,90.81,8.421824
-Atliq Exclusive,90.4,8.3838
-Sage,36.43,3.37856
-Flipkart,35.06,3.251505
-Leader,33.77,3.131869
-Neptune,28.03,2.599534
-Ebay,25.21,2.338004
-Synthetic,20.57,1.907685
-Electricalsocity,20.45,1.896557
-Electricalslytical,19.95,1.850186
-Novus,18.68,1.732405
-Acclaimed Stores,18.68,1.732405
-Propel,17.61,1.633172
-Expression,16.46,1.526519
-walmart,16.3,1.511681
-Staples,16.16,1.498697
-Reliance Digital,16.15,1.49777
-Costco,15.82,1.467165
-Vijay Sales,15.55,1.442125
-Girias,15.08,1.398537
-Ezone,14.77,1.369787
-Viveks,14.49,1.343819
-Lotus,14.43,1.338255
-Croma,14.16,1.313215
-Path,13.92,1.290957
-UniEuro,13.05,1.210272
-Control,12.81,1.188014
-Circuit City,11.4,1.057249
-Expert,11.24,1.042411
-BestBuy,10.83,1.004387
-Radio Shack,10.22,0.947815
-Chip 7,10.14,0.940395
-Elkjøp,9.31,0.86342
-Radio Popular,9.28,0.860638
-Media Markt,8.86,0.821687
-Zone,8.6,0.797574
-Logic Stores,8.12,0.753058
-Sound,7.99,0.741002
-Sorefoz,7.81,0.724308
-Epic Stores,7.51,0.696486
-Relief,7.32,0.678865
-Coolblue,7.3,0.67701
-Digimarket,7.25,0.672373
-Boulanger,7.1,0.658462
-Elite,7.03,0.65197
-Nomad Stores,7.02,0.651043
-Premium Stores,6.95,0.644551
-Forward Stores,6.91,0.640841
-Mbit,6.74,0.625075
-Euronics,6.69,0.620438
-Taobao,6.24,0.578705
-Electricalsquipo Stores,5.89,0.546245
-Atlas Stores,5.85,0.542536
-Chiptec,5,0.463706
-Fnac-Darty,4.69,0.434956
-Insight,4.43,0.410843
-Electricalslance Stores,4.09,0.379311
-Argos (Sainsbury's),3.88,0.359836
-Surface Stores,3.63,0.33665
-Power,3.45,0.319957
-Currys (Dixons Carphone),3.33,0.308828
-Electricalsara Stores,3.31,0.306973
-Flawless Stores,3.23,0.299554
-Info Stores,3.23,0.299554
-Integration Stores,2.68,0.248546
-Billa,2.18,0.202176
-Notebillig,2.11,0.195684
-Unity Stores,2.07,0.191974
-Otto,2.01,0.18641
-Electricalsbea Stores,1.99,0.184555
-Saturn,1.98,0.183627
-All-Out,1.37,0.127055
-Nova,0.65,0.060282
+Amazon ,109.03,13.233402
+Atliq Exclusive,79.92,9.700206
+Atliq e Store,70.31,8.533803
+Sage,27.07,3.285593
+Flipkart,25.25,3.064692
+Leader,24.52,2.976089
+Neptune,21.01,2.550067
+Ebay,19.88,2.412914
+Electricalsocity,16.25,1.972327
+Synthetic,16.1,1.954121
+Electricalslytical,15.64,1.898289
+Acclaimed Stores,14.32,1.738075
+Propel,14.14,1.716228
+Novus,12.91,1.566938
+Expression,12.9,1.565724
+Reliance Digital,12.75,1.547518
+walmart,12.63,1.532953
+Costco,12.19,1.479548
+Staples,11.49,1.394587
+Girias,11.3,1.371526
+Vijay Sales,11.27,1.367884
+Path,11.02,1.337541
+Lotus,10.53,1.278068
+Ezone,10.3,1.250152
+Control,10.1,1.225877
+Viveks,10.09,1.224663
+Croma,9.88,1.199175
+UniEuro,9.63,1.168831
+Expert,8.38,1.017114
+BestBuy,8.26,1.002549
+Circuit City,8.11,0.984343
+Chip 7,7.23,0.877534
+Radio Shack,7.12,0.864183
+Radio Popular,6.95,0.843549
+Zone,6.91,0.838694
+Media Markt,6.88,0.835053
+Elkjøp,6.76,0.820488
+Logic Stores,6.31,0.76587
+Sorefoz,6.13,0.744022
+Sound,5.68,0.689404
+Coolblue,5.59,0.67848
+Epic Stores,5.45,0.661488
+Elite,5.41,0.656633
+Digimarket,5.41,0.656633
+Boulanger,5.32,0.645709
+Relief,5.31,0.644496
+Forward Stores,5.31,0.644496
+Nomad Stores,5.27,0.639641
+Mbit,5.18,0.628717
+Euronics,5.1,0.619007
+Premium Stores,5.09,0.617793
+Electricalsquipo Stores,4.75,0.576526
+Taobao,4.31,0.523122
+Atlas Stores,4.16,0.504916
+Chiptec,3.93,0.477
+Fnac-Darty,3.77,0.45758
+Insight,3.61,0.43816
+Electricalslance Stores,3.07,0.372618
+Argos (Sainsbury's),2.97,0.360481
+Surface Stores,2.78,0.33742
+Power,2.6,0.315572
+Currys (Dixons Carphone),2.43,0.294939
+Electricalsara Stores,2.42,0.293725
+Info Stores,2.4,0.291297
+Flawless Stores,2.38,0.28887
+Integration Stores,1.88,0.228183
+Billa,1.65,0.200267
+Unity Stores,1.6,0.194198
+Otto,1.57,0.190557
+Saturn,1.56,0.189343
+Electricalsbea Stores,1.48,0.179633
+Notebillig,1.47,0.17842
+All-Out,1.06,0.128656
+Nova,0.46,0.055832
