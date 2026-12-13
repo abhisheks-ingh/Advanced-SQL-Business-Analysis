@@ -145,7 +145,7 @@ BEGIN
         JOIN dim_product p
             ON p.product_code = s.product_code
         WHERE s.fiscal_year = in_fiscal_year
-        GROUP BY p.product
+        GROUP BY p.division ,p.produuct
     ),
     cte2 AS (
         SELECT
